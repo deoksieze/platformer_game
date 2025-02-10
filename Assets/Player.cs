@@ -16,6 +16,7 @@ public class Player : MonoBehaviour
     public bool Copied_in_aura = false;
 
     public Text isCopied_object;
+    public RawImage isCopiedImage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -68,6 +69,9 @@ public class Player : MonoBehaviour
         if (Copyed_Object != null)
         {
             isCopied_object.text = GetOriginalName(Copyed_Object.name.ToString());
+            isCopiedImage.texture = Copyed_Object.GetComponent<SpriteRenderer>().sprite.texture;
+            isCopiedImage.color = Copyed_Object.GetComponent<SpriteRenderer>().color;
+
         }
         else{
             isCopied_object.text = "No copied objects";
