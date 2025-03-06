@@ -9,14 +9,16 @@ using UnityEngine.UI;
 public class Player : MonoBehaviour
 {
     public Rigidbody2D myRigidBody;
-    public GameObject Copyed_Object;
+    public GameObject CopyedObject;
 
-    public GameObject CAN_be_Copied;
+    public GameObject CanBeCopied;
 
-    public bool Copied_in_aura = false;
+    public bool CopiedInAura = false;
 
     public Text isCopied_object;
     public RawImage isCopiedImage;
+
+    public bool timeStoped = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,29 +31,29 @@ public class Player : MonoBehaviour
         //MOVEMENT
         if(Input.GetKeyDown(KeyCode.D))
         {
-            myRigidBody.linearVelocity = Vector2.right * 5;
+            myRigidBody.linearVelocity += Vector2.right * 5;
         }
 
         if(Input.GetKeyDown(KeyCode.A))
         {
-            myRigidBody.linearVelocity = Vector2.left * 5;
+            myRigidBody.linearVelocity += Vector2.left * 5;
         }
 
         if(Input.GetKeyDown(KeyCode.W))
         {
-            myRigidBody.linearVelocity = Vector2.up * 15;
+            myRigidBody.linearVelocity += Vector2.up * 5;
         }
 
 
         //COPY & PASTE STUF
         if(Input.GetKeyDown(KeyCode.V))
         {
-            Instantiate(Copyed_Object, transform.position + Vector3.left * 3, transform.rotation);
+            Instantiate(CopyedObject, transform.position + Vector3.left * 3, transform.rotation);
         }
 
-        if(Input.GetKeyDown(KeyCode.C))
+        if(Input.GetKeyDown(KeyCode.C) && timeStoped)
         {
-            Copyed_Object = CAN_be_Copied;
+            CopyedObject = CanBeCopied;
         }
 
 
@@ -59,18 +61,20 @@ public class Player : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.LeftShift))
         {
             Time.timeScale = 0f;
+            timeStoped = true;
         }
 
         if(Input.GetKeyDown(KeyCode.Q))
         {
             Time.timeScale = 1f;
+            timeStoped = false;
         }
 
-        if (Copyed_Object != null)
+        if (CopyedObject != null)
         {
-            isCopied_object.text = GetOriginalName(Copyed_Object.name.ToString());
-            isCopiedImage.texture = Copyed_Object.GetComponent<SpriteRenderer>().sprite.texture;
-            isCopiedImage.color = Copyed_Object.GetComponent<SpriteRenderer>().color;
+            isCopied_object.text = GetOriginalName(CopyedObject.name.ToString());
+            isCopiedImage.texture = CopyedObject.GetComponent<SpriteRenderer>().sprite.texture;
+            isCopiedImage.color = CopyedObject.GetComponent<SpriteRenderer>().color;
 
         }
         else{
@@ -80,8 +84,13 @@ public class Player : MonoBehaviour
 
     public void UpdateVariable(GameObject newValue)
     {
-        CAN_be_Copied = newValue;
-        Debug.Log("someVariable изменена на: " + CAN_be_Copied);
+        CanBeCopied = newValue;
+        Debug.Log("someVariable изменена на: " + CanBeCopied);
+    }
+
+    public void CopyObjec(GameObject newValue){
+        CopyedObject = newValue;
+        Debug.Log("Был скопирован объект: " + newValue.name);
     }
 
     private string GetOriginalName(string objectName)
