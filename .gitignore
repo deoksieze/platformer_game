@@ -1,0 +1,13 @@
+Scenes/
+Settings/
+.vscode/
+Library/
+Logs/
+My_Game.sln
+Packages/
+ProjectSettings/
+Temp/
+UserSettings/
+Assembly-CSharp.csproj
+/Assets/*
+!/Assets/*.cs

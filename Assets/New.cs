@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 
@@ -27,7 +28,7 @@ public class New : MonoBehaviour
     {
         if (collision.gameObject.tag == "Copy_object")
         {
-            parentRigidBody2D.linearVelocity = Vector2.up * 3;
+            Console.WriteLine(transform.parent.name);
             player_script.UpdateVariable(collision.gameObject);
         }  
     }
