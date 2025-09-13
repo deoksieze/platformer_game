@@ -9,5 +9,3 @@ ProjectSettings/
 Temp/
 UserSettings/
 Assembly-CSharp.csproj
-/Assets/*
-!/Assets/*.cs
