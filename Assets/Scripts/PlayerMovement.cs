@@ -27,15 +27,15 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         // Проверяем, изменилась ли пауза времени
-        if (wasTimeStopped && !playerAbilities.timeStoped)
+        if (wasTimeStopped && !playerAbilities.isTimeStopped())
         {
             // Время только что разморозилось — запускаем инерцию
             StartCoroutine(ApplyInertiaAfterTimeStop());
         }
-        wasTimeStopped = playerAbilities.timeStoped;
+        wasTimeStopped = playerAbilities.isTimeStopped();
 
         // Только если не применяем инерцию — берём input
-        if (!playerAbilities.timeStoped && inertiaAmount <= 0f)
+        if (!playerAbilities.isTimeStopped() && inertiaAmount <= 0f)
         {
             horizontal = Input.GetAxisRaw("Horizontal");
         }
@@ -61,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!playerAbilities.timeStoped)
+        if (!playerAbilities.isTimeStopped())
         {
              float moveX;
 
